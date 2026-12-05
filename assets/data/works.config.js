@@ -85,6 +85,7 @@ export const WORKS = [
     label: 'EOH',
     title: 'END OF HOPE:21xx - Last Call',
     subtitle: '',
+    novel: true,
     sections: SECTIONS_WITH_SERIES,
     bg: 'Resources/gallery/eoh_gallery042.png',
     homeImg: 'Resources/gallery/eoh_gallery042.png',

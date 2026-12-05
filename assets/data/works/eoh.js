@@ -19,6 +19,7 @@ export default {
 
 ――だが、彼らの"希望"を探す旅は、ここで、終わりを迎えようとしている。`,
 
+    novelLabel: 'STORY',
     link: { label: 'GO', href: 'https://ncode.syosetu.com/n2974kb/' },
   },
 
