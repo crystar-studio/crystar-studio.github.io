@@ -12,6 +12,7 @@ import { toParagraphs } from '../sections/story.js';
 /**
  * 作品ごとに文面を書いていないときの、共通のネタバレ警告。
  * novel.warning を false にすると、警告そのものを出さずに読める。
+ * novel.numbered を false にすると、目次と本文見出しに自動で話数を付けない。
  */
 const DEFAULT_WARNING = `この先には、作品の結末を含む重大なネタバレが含まれます。
 読む順番を大切にしたい方は、ここで引き返してください。`;
@@ -114,7 +115,7 @@ function showIndex(work, title, novel) {
 
     ${novel.lead ? `<div class="reader-lead">${toParagraphs(novel.lead)}</div>` : ''}
 
-    ${renderToc(work, novel.episodes, null)}
+    ${renderToc(work, novel, null)}
 
     <nav class="reader-pager" aria-label="話の移動">
       <a class="go-button reader-pager__next" href="${readUrl(work, 1)}">
@@ -133,13 +134,13 @@ function showEpisode(work, title, novel, index) {
   render(`
     <header class="reader-head">
       <p class="reader-head__work">${title}</p>
-      <h1 class="reader-head__title">第${index + 1}話　${episode.title}</h1>
+      <h1 class="reader-head__title">${novel.numbered === false ? '' : `第${index + 1}話　`}${episode.title}</h1>
     </header>
 
     <div class="reader-text">${toParagraphs(episode.text)}</div>
 
     ${renderPager(work, episodes, index)}
-    ${renderToc(work, episodes, index)}
+    ${renderToc(work, novel, index)}
   `);
 }
 
@@ -173,7 +174,7 @@ function renderPager(work, episodes, index) {
 }
 
 /** 目次。index は現在の話（目次ページでは null＝現在地なし） */
-function renderToc(work, episodes, index) {
+function renderToc(work, { episodes, numbered = true }, index) {
   return `
     <nav class="reader-toc" aria-label="目次">
       <p class="reader-toc__label">INDEX</p>
@@ -183,7 +184,7 @@ function renderToc(work, episodes, index) {
             (episode, i) => `
               <a class="reader-toc__link" href="${readUrl(work, i + 1)}"
                  ${i === index ? 'aria-current="true"' : ''}>
-                <span class="reader-toc__no">${String(i + 1).padStart(2, '0')}</span>
+                ${numbered ? `<span class="reader-toc__no">${String(i + 1).padStart(2, '0')}</span>` : ''}
                 <span>${episode.title}</span>
               </a>
             `,
