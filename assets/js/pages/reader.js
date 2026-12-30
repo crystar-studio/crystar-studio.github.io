@@ -39,8 +39,10 @@ async function init(work) {
     return;
   }
 
-  // ?ep= が無ければ目次。ある場合は1始まりで、範囲外や数字でない値は1話目に丸める
-  const ep = params.get('ep');
+  // ?ep= が無ければ目次。ある場合は1始まりで、数字でない値は1話目に丸める。
+  // 話数を超えた値（まとめ直す前の古いURLなど）は、最終話を開かず目次に戻す
+  const requested = params.get('ep');
+  const ep = Number(requested) > episodes.length ? null : requested;
   const index = ep === null ? null : clamp(Number(ep) - 1, 0, episodes.length - 1);
 
   document.title =
